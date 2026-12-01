@@ -1,6 +1,22 @@
-@PotetoBot.API_HostAddress = http://localhost:5192
+@PotetoBot.API_HostAddress = https://localhost:7101
 
-GET {{PotetoBot.API_HostAddress}}/weatherforecast/
-Accept: application/json
+### Create Conversation
+POST {{PotetoBot.API_HostAddress}}/api/Chat/conversations
+Content-Type: application/json
 
 ###
+
+### Send Message
+POST {{PotetoBot.API_HostAddress}}/api/Chat
+Content-Type: application/json
+
+{
+  "conversationId": 1,
+  "message": "Hai!"
+}
+
+###
+
+### Get Conversation
+GET {{PotetoBot.API_HostAddress}}/api/Chat/1
+Accept: application/json
