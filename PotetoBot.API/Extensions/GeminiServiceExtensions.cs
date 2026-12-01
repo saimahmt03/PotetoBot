@@ -23,6 +23,12 @@ public static class GeminiServiceExtensions
         {
             var options = sp.GetRequiredService<IOptions<GeminiOptions>>().Value;
 
+            Console.WriteLine($"Gemini API Key: {options.ApiKey}");
+
+            options.ApiKey = ProtectGeminiApiKey(options.ApiKey);
+
+            Console.WriteLine($"Gemini API Key (protected): {options.ApiKey}");
+
             if (string.IsNullOrWhiteSpace(options.ApiKey))
             {
                 throw new InvalidOperationException("Configuration value 'Gemini:ApiKey' is missing or empty.");
